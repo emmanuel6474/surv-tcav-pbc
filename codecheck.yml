@@ -1,4 +1,7 @@
 version: 1
+requirements:
+  - python<=3.12.8
+  - -r requirements.txt
 entrypoint:
   cmd: python
   args:
