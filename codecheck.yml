@@ -1,0 +1,16 @@
+version: 1
+entrypoint:
+  cmd: python
+  args:
+    - pbc_surv_tcav.py
+    - --repeats
+    - "5"
+    - --no_shap
+outputs:
+  - results/split_metrics.csv
+  - results/summary_metrics.csv
+  - figures/validation_metrics.png
+  - figures/tcav_bar.png
+  - figures/calibration_tstar.png
+optional:
+  - figures/treeshap_summary.png
