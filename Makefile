@@ -1,13 +1,26 @@
-PY ?= python
-VENV ?= .venv
+.PHONY: venv install run fast codecheck clean distclean
 
-all: venv install run
+PY=python
+VENVDIR=.venv
+ACTIVATE=$(VENVDIR)/bin/activate
 
 venv:
-	$(PY) -m venv $(VENV)
+	test -d $(VENVDIR) || $(PY) -m venv $(VENVDIR)
 
-install:
-	. $(VENV)/bin/activate && pip install -r requirements.txt
+install: venv
+	. $(ACTIVATE) && pip install -U pip && pip install -r requirements.txt
 
 run:
-	. $(VENV)/bin/activate && $(PY) pbc_surv_tcav.py
+	. $(ACTIVATE) && python pbc_surv_tcav.py
+
+fast:
+	. $(ACTIVATE) && python pbc_surv_tcav.py --repeats 5 --no_shap
+
+codecheck: install
+	. $(ACTIVATE) && python pbc_surv_tcav.py --repeats 5 --no_shap
+
+clean:
+	rm -rf figures/*.png results/*.csv || true
+
+distclean: clean
+	rm -rf $(VENVDIR) __pycache__ .pytest_cache .mypy_cache
