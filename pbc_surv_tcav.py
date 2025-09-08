@@ -689,7 +689,7 @@ def main():
         print(f"[warn] calibration plot skipped: {e}")
 
     print("=== Reporting notes (TRIPOD-lite) ===")
-    print("* Internal validation only (25× 80/20); no external test set included.")
+    print("* Internal validation (25× 80/20)")
     print("* Event of interest: death (status==2). Transplant treated as censored.")
 
 if __name__ == "__main__":
